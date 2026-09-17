@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Primo: um pequeno espaço para grandes começos. Ideias, experimentos e um pouco de curiosidade.">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>primo — todo começo tem uma faísca</title>
+  <style>
+    :root{--paper:#f5f2e9;--ink:#253b32;--muted:#68736a;--orange:#e87344;--line:#d9ded3;--green:#dfe7d7}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit}button{font:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:6px}.wrap{max-width:1200px;margin:auto;padding:0 48px}
+    header{height:106px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.logo{font-size:32px;font-weight:800;letter-spacing:-2px;text-decoration:none}.logo span{color:var(--orange)}
+    nav{display:flex;gap:30px;align-items:center}nav a{font-size:13px;text-decoration:none}nav a:hover{text-decoration:underline}.nav-note{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange);margin-right:8px}
+    .hero{display:grid;grid-template-columns:1.12fr 1fr;gap:54px;align-items:center;padding:76px 0 72px}.eyebrow{font-size:10px;letter-spacing:2.4px;font-weight:700;text-transform:uppercase;display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:24px;height:1px;background:var(--orange)}
+    h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(52px,5.8vw,78px);line-height:1.02;letter-spacing:-3.5px;margin:28px 0 25px}h1 em{color:var(--orange);font-weight:400}.intro{max-width:350px;font-size:15px;line-height:1.85;color:var(--muted)}
+    .cta{display:inline-flex;gap:30px;align-items:center;text-decoration:none;background:var(--ink);color:var(--paper);padding:17px 23px;font-size:12px;border-radius:5px;margin-top:20px;transition:transform .2s,background .2s}.cta:hover{background:#355244;transform:translateY(-2px)}.small-note{font-size:10px;color:var(--muted);margin-top:20px;letter-spacing:.2px}
+    .art{position:relative;min-height:452px;background:var(--green);border-radius:140px 140px 8px 8px;overflow:hidden;display:grid;place-items:center}.art svg{width:100%;height:auto;display:block}.art-label{position:absolute;bottom:22px;left:25px;right:25px;display:flex;justify-content:space-between;font-size:9px;letter-spacing:1.7px;text-transform:uppercase}.art-badge{position:absolute;right:22px;top:26px;border:1px solid #abb9a5;border-radius:50%;width:56px;height:56px;display:grid;place-items:center;font:italic 21px Georgia,serif}
+    .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;display:flex;justify-content:space-between;gap:20px;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}.strip strong{font-weight:400;color:var(--ink)}
+    section{scroll-margin-top:30px}.section-top{display:flex;justify-content:space-between;align-items:end;margin:65px 0 28px}.section-top h2{font:400 35px Georgia,serif;letter-spacing:-1px;margin:12px 0 0}.section-top p{font-size:12px;color:var(--muted);max-width:220px;line-height:1.7;margin:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{border:1px solid var(--line);padding:27px 25px 24px;border-radius:7px;min-height:208px}.card:nth-child(2){background:#eceee3}.card-icon{font-size:26px;height:45px;display:block;color:var(--orange)}.card h3{font:400 23px Georgia,serif;margin:16px 0 12px}.card p{font-size:12px;line-height:1.8;color:var(--muted);margin:0;max-width:260px}
+    .idea-box{margin:60px 0;background:var(--ink);color:var(--paper);border-radius:8px;padding:32px 35px;display:flex;justify-content:space-between;gap:30px;align-items:center}.idea-box .eyebrow{color:#b9c7b7;font-size:9px}.idea-box p{font:400 23px/1.5 Georgia,serif;margin:12px 0 0;max-width:640px}.idea-box button{white-space:nowrap;background:transparent;color:var(--paper);border:1px solid #788b7e;border-radius:4px;padding:13px 18px;cursor:pointer;font-size:11px}.idea-box button:hover{background:#3c5346}
+    footer{border-top:1px solid var(--line);padding:26px 0 32px;display:flex;align-items:center;justify-content:space-between;gap:20px}footer p{font-size:10px;color:var(--muted)}footer .logo{font-size:23px}footer a:last-child{font-size:10px;text-decoration:none}
+    @media(max-width:800px){.wrap{padding:0 26px}.hero{gap:28px;padding-top:50px}h1{font-size:56px}.art{min-height:360px}.nav-note{display:none}.cards{gap:12px}.card{padding:22px 18px}.idea-box{padding:28px}.strip{font-size:9px;letter-spacing:.8px}}
+    @media(max-width:580px){header{height:80px}nav{gap:20px}.hero{grid-template-columns:1fr;padding:45px 0 35px;gap:35px}h1{font-size:58px;margin-top:22px}.intro{max-width:100%}.art{min-height:320px;max-width:390px;width:100%;margin:auto}.art svg{max-height:360px}.strip{flex-wrap:wrap;justify-content:center;line-height:1.7}.section-top{margin-top:42px;display:block}.section-top p{max-width:none;margin-top:16px}.cards{grid-template-columns:1fr}.card{min-height:0;padding:22px}.card-icon{float:right}.card h3{margin-top:0}.card p{max-width:none}.idea-box{margin:35px 0;display:block}.idea-box button{margin-top:24px}.idea-box p{font-size:22px}footer{flex-wrap:wrap}footer p{order:3;width:100%;margin:0}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="#inicio" aria-label="Primo, início">primo<span>.</span></a>
+      <nav aria-label="Navegação principal"><a href="#ideias">O que nos move</a><a href="#inspiracao">Uma ideia</a></nav>
+      <span class="nav-note"><span class="dot"></span>Aberto a possibilidades</span>
+    </header>
+    <main id="inicio">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Um pequeno espaço para começar</div>
+          <h1>Grandes ideias.<br>Pequenos<br><em>primeiros passos.</em></h1>
+          <p class="intro">Todo projeto começa com um “e se?”. Este é o nosso. Um lugar para experimentar, aprender e transformar curiosidade em coisas que existem.</p>
+          <a class="cta" href="#ideias">Explore o começo <span aria-hidden="true">↗</span></a>
+          <p class="small-note">Sem pressa. Com intenção. Um passo de cada vez.</p>
+        </div>
+        <div class="art">
+          <div class="art-badge" aria-hidden="true">01</div>
+          <svg viewBox="0 0 450 450" role="img" aria-labelledby="art-title">
+            <title id="art-title">Ilustração de uma planta crescendo entre formas geométricas e um sol laranja</title>
+            <defs><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#bbc9b2" stroke-width=".5"/></pattern></defs>
+            <rect width="450" height="450" fill="url(#grid)"/>
+            <circle cx="295" cy="145" r="68" fill="#e87344"/>
+            <circle cx="295" cy="145" r="86" fill="none" stroke="#b8c5af"/>
+            <path d="M57 355Q222 327 391 355" fill="none" stroke="#8fa285"/>
+            <path d="M112 345V262a58 58 0 0 1 116 0v83" fill="#f5f2e9"/>
+            <path d="M216 345V217a62 62 0 0 1 124 0v128" fill="#b4c4a8"/>
+            <path d="M233 343Q217 245 229 156" fill="none" stroke="#253b32" stroke-width="5" stroke-linecap="round"/>
+            <path d="M225 250Q151 245 155 175Q220 175 225 250Z" fill="#3e5b42"/>
+            <path d="M224 218Q289 211 298 161Q243 153 224 218Z" fill="#57764e"/>
+            <path d="M229 181Q183 155 199 107Q243 125 229 181Z" fill="#253b32"/>
+            <path d="M232 300Q281 289 285 251Q243 250 232 300Z" fill="#3e5b42"/>
+            <path d="M225 250L173 195M226 214L279 174" fill="none" stroke="#8ca17e" stroke-width="1"/>
+            <rect x="198" y="319" width="74" height="28" rx="3" fill="#e87344"/>
+            <path d="M205 347H265L255 387H215Z" fill="#c3613c"/>
+            <path d="M95 123h20M105 113v20" stroke="#6d8464" stroke-width="1.5"/>
+            <circle cx="355" cy="270" r="4" fill="#f5f2e9"/>
+          </svg>
+          <div class="art-label"><span>Cultive a curiosidade</span><span>Est. 2026</span></div>
+        </div>
+      </div>
+      <div class="strip"><strong>Uma ideia de cada vez</strong><span>Curiosidade como ponto de partida</span><span>Feito para florescer ↗</span></div>
+      <section id="ideias" aria-labelledby="ideas-title">
+        <div class="section-top"><div><div class="eyebrow">O que nos move</div><h2 id="ideas-title">O começo de alguma coisa boa.</h2></div><p>Não precisamos ter todas as respostas para dar o próximo passo.</p></div>
+        <div class="cards">
+          <article class="card"><span class="card-icon" aria-hidden="true">✳</span><h3>Imaginar sem limites</h3><p>Guardar aquela ideia improvável. Fazer perguntas novas. Encontrar inspiração nos detalhes do dia a dia.</p></article>
+          <article class="card"><span class="card-icon" aria-hidden="true">↗</span><h3>Aprender fazendo</h3><p>Tirar do papel, testar e ajustar. Cada tentativa ensina algo que o plano perfeito nunca poderia ensinar.</p></article>
+          <article class="card"><span class="card-icon" aria-hidden="true">◌</span><h3>Crescer com calma</h3><p>Celebrar os pequenos avanços. Deixar espaço para mudar de ideia. Fazer do caminho uma parte da conquista.</p></article>
+        </div>
+      </section>
+      <section class="idea-box" id="inspiracao" aria-label="Inspiração para começar">
+        <div><div class="eyebrow">Uma faísca para hoje</div><p id="idea" aria-live="polite">Reserve dez minutos para começar aquela ideia que você vive adiando.</p></div>
+        <button id="next-idea" type="button">Outra faísca <span aria-hidden="true">↗</span></button>
+      </section>
+    </main>
+    <footer><a class="logo" href="#inicio">primo<span>.</span></a><p>Feito de curiosidade e primeiros passos. © 2026 Primo.</p><a href="#inicio">Voltar ao topo ↑</a></footer>
+  </div>
+  <script>
+    const ideas = [
+      'Reserve dez minutos para começar aquela ideia que você vive adiando.',
+      'Olhe para um objeto comum e imagine três maneiras diferentes de usá-lo.',
+      'Faça uma versão pequena de uma grande ideia. Pequena o suficiente para começar hoje.',
+      'Anote uma pergunta para a qual você ainda não sabe a resposta. Siga a curiosidade.',
+      'Aprenda algo novo e explique com suas próprias palavras. Compartilhar também é criar.'
+    ];
+    let currentIdea = 0;
+    document.getElementById('next-idea').addEventListener('click', () => {
+      currentIdea = (currentIdea + 1) % ideas.length;
+      document.getElementById('idea').textContent = ideas[currentIdea];
+    });
+  </script>
+</body>
+</html>
